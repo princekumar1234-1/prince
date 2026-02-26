@@ -1,0 +1,212 @@
+<HTML>
+<HEAD>
+<TITLE> HTML FORM </TITLE>
+</HEAD>
+<BODY>
+<CENTER>
+<H1><B> STUDENT REGISTRATION FORM </h1>
+</CENTER>
+<STYLE>
+
+
+/* Page Background */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    margin: 0;
+    padding: 0;
+}
+
+/* Heading Style */
+h1 {
+    color: white;
+    margin-top: 30px;
+    letter-spacing: 2px;
+}
+
+/* Form Table Design */
+table {
+    background: white !important;
+    border-radius: 10px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.2);
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Table Cells */
+td {
+    padding: 10px;
+    font-size: 14px;
+}
+
+/* Input Fields */
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Focus Effect */
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #6a5acd;
+    box-shadow: 0 0 5px rgba(106, 90, 205, 0.5);
+}
+
+/* Radio & Checkbox */
+input[type="radio"],
+input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+/* Textarea */
+textarea {
+    resize: none;
+    height: 70px;
+}
+
+/* Submit Button */
+input[type="submit"] {
+    background: #6a5acd;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Submit Hover Effect */
+input[type="submit"]:hover {
+    background: #483d8b;
+}
+
+
+</STYLE>
+
+<script>
+
+document.querySelector("form").addEventListener("submit", function(event) {
+
+    var firstName = document.getElementsByName("enter your first name")[0].value;
+    var lastName = document.getElementsByName("ENTER YOUR LAST NAME")[0].value;
+    var email = document.getElementsByName("ENTER YOUR EMAIL")[0].value;
+    var gender = document.getElementsByName("GENDER");
+
+    // Check empty fields
+    if (firstName === "" || lastName === "" || email === "") {
+        alert("Please fill all required fields!");
+        event.preventDefault();
+        return;
+    }
+
+    // Email validation
+    var emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        alert("Please enter a valid email address!");
+        event.preventDefault();
+        return;
+    }
+
+    // Gender validation
+    var genderSelected = false;
+    for (var i = 0; i < gender.length; i++) {
+        if (gender[i].checked) {
+            genderSelected = true;
+            break;
+        }
+    }
+
+    if (!genderSelected) {
+        alert("Please select your gender!");
+        event.preventDefault();
+        return;
+    }
+
+    alert("Form submitted successfully!");
+
+});
+
+</script>
+<CENTER>
+
+
+
+</CENTER>
+    <FORM>
+        <TABLE BGCOLOR="SKYBLUE" CELLPADDING="5" cellpadding="5" ALIGN="CENTER">
+        <TR>
+           <TD><B> FIRST NAME: </TD>
+           <td> <input type="text" name="enter your first name"></Td>
+        </TR>
+        <tr>
+            <TD> <B> LAST NAME: </TD>
+<TD> <INPUT TYPE="TEXT" NAME="ENTER YOUR LAST NAME"></TD>
+</tr>
+<TR>
+<TD><B> FATHER'S NAME: </td>
+<td> <input type="text" name="father's name"></Td>
+</TR>
+<TR>
+<TD><B> MOTHER'S NAME: </td>
+<td> <input type="text" name="Mother's name"></Td>
+</TR>
+<tr>
+<TD><B> DATE OF BIRTH: </td>
+<td> <input type="date" name="Date of birth"></Td>
+</TR>
+<tr>
+<TD><B> EMAIL: </td>
+<td> <input type="EMAIL" name="ENTER YOUR EMAIL"></Td>
+</TR>
+<tr>
+<TD><B> GENDER: </td>
+<td> <input type="RADIO" name="GENDER" SIZE="">MALE <INPUT TYPE="RADIO" NAME="GENDER" SIZE="">FEMALE </Td>
+</TR>
+<tr>
+<TD><B>CHOOSE COURSE :</td>
+<td>
+<SELECT NAME="COURSE">
+<OPTION NAME="">....SELECT....</OPTION>
+<OPTION NAME="">DCA</OPTION>
+<OPTION NAME="">ADCA</OPTION>
+<OPTION NAME="">DFA.</OPTION>
+<OPTION NAME="">TALLY</OPTION>
+<OPTION NAME="">HTML</OPTION>
+<OPTION NAME="">PHP</OPTION>
+<OPTION NAME="">JAVA.</OPTION>
+</SELECT>
+<tr>
+<TD><B> HOBBIES: </td>
+<td> <input type="CHECKBOX" name="DANCING" SIZE="">DANCING <input type="CHECKBOX" name="DANCING" SIZE="">SINGING <input type="CHECKBOX" name="DANCING" SIZE="">READING 
+<input type="CHECKBOX" name="DANCING" SIZE="">PLAYING <input type="CHECKBOX" name="DANCING" SIZE="">DRAWING </Td>
+</TR>
+<TR>
+<TD><B> ADDRESS:</TD>
+<TD> <TEXTAREA NAME="ADDRESS"> ENTER YOUR ADDRESS </TEXTAREA> </TD>
+</TR>
+<TR>
+<TD><B> PHOTO: </TD>
+<TD> <INPUT TYPE="FILE" NAME="PHOTO" SIZE=""></TD>
+</TR>
+<CENTER>
+<TR>
+<TD></TD> <TD><B> <INPUT TYPE="SUBMIT" NAME="SUBMIT" SIZE=""> SUBMIT QUIERY</TD>
+</TR>
+</CENTER>
+</TABLE>
+</FORM>
+</CENTER>
+
+</BODY>
+</HTML>
+
